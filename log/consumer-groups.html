@@ -15,47 +15,44 @@
   }
   * { box-sizing: border-box; }
   body { font: 15px/1.45 system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--fg);
-         max-width: 1280px; margin: 24px auto; padding: 0 20px; }
-  h1 { font-size: 24px; margin: 0 0 8px; }
-  h2 { font-size: 19px; margin: 0 0 4px; }
-  h3 { font-size: 14px; margin: 0 0 6px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+         max-width: 1320px; margin: 16px auto; padding: 0 16px; }
   code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
   p { margin: 6px 0; }
-  .intro { max-width: 900px; }
-  .legend { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; margin: 12px 0 18px;
-            padding: 10px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; font-size: 13px; }
-  .legend .item { width: 44px; height: 44px; font-size: 12px; }
-  .legend span.l { display: inline-flex; align-items: center; gap: 6px; }
-  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
-  .tabs button { font: inherit; padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px;
+
+  header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+  header h1 { font-size: 19px; margin: 0; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tabs button { font: inherit; font-size: 14px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 6px;
                  background: var(--panel); color: var(--fg); cursor: pointer; }
   .tabs button.on { border-color: var(--fg); font-weight: 600; }
-  .stage { display: grid; grid-template-columns: 330px 1fr; gap: 18px; align-items: start; }
-  .steps { border: 1px solid var(--line); border-radius: 8px; padding: 6px; max-height: 760px; overflow: auto; }
-  .steps ol { margin: 0; padding: 0; list-style: none; counter-reset: s -1; }
-  .steps li { counter-increment: s; padding: 5px 8px; border-radius: 6px; cursor: pointer; font-size: 13px; display: flex; gap: 6px; }
-  .steps li::before { content: counter(s); color: var(--muted); min-width: 18px; text-align: right; }
-  .steps li:hover { background: var(--panel); }
-  .steps li.cur { background: var(--panel); outline: 2px solid var(--fg); }
-  .steps li.past { color: var(--muted); }
+  .tabs button.key { margin-left: 8px; }
+
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 18px; align-items: start; }
+  .bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .bar button { font: inherit; padding: 3px 11px; border: 1px solid var(--line); border-radius: 6px;
+                background: var(--panel); color: var(--fg); cursor: pointer; }
+  .bar .count { color: var(--muted); font-size: 13px; min-width: 52px; }
   .actor { font-weight: 600; }
-  .controls { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
-  .controls button { font: inherit; padding: 4px 12px; border: 1px solid var(--line); border-radius: 6px;
-                     background: var(--panel); color: var(--fg); cursor: pointer; }
-  .controls .hint { color: var(--muted); font-size: 13px; }
-  .msgbar { padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 12px; }
-  .msgbar .msg { font-size: 15px; }
-  .msgbar .explain { margin-top: 6px; }
   .chip { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 10px; border: 1px solid var(--line);
-          margin-left: 6px; vertical-align: 1px; white-space: nowrap; }
+          white-space: nowrap; }
   .chip.progress { border-color: #16a34a; color: #16a34a; }
   .chip.claim { border-color: #2563eb; color: #2563eb; }
   .chip.failure { border-color: #dc2626; color: #dc2626; }
-  .store { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px 12px; margin-bottom: 12px; overflow-x: auto; }
-  .store .head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-weight: 600; }
+
+  .box { position: relative; border-radius: 12px; padding: 18px 14px 14px; }
+  .box > .boxlabel { position: absolute; top: -10px; left: 12px; background: var(--bg); padding: 0 6px;
+                     font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+  .server { border: 2px solid var(--fg); }
+  .clients { border: 2px dashed var(--line); margin-top: 18px; }
+  .server-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, 330px); gap: 14px; align-items: start; }
+
+  .store { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px 10px; margin-bottom: 10px; overflow-x: auto; }
+  .store:last-child { margin-bottom: 0; }
+  .store .head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-weight: 600; font-size: 14px; }
   .store .kind { font-weight: 400; font-size: 12px; color: var(--muted); }
   .owner { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; color: #fff; background: var(--c); }
-  .row { display: grid; grid-auto-flow: column; }
+  .row, .mrow { display: grid; grid-auto-flow: column; }
+  .mrow { margin-top: 3px; }
   .cell { width: 72px; }
   .item { width: 62px; height: 62px; border: 2px solid var(--line); border-radius: 8px; display: flex; flex-direction: column;
           align-items: center; justify-content: center; font: 600 14px ui-monospace, Menlo, monospace; line-height: 1.15; text-align: center; }
@@ -66,60 +63,67 @@
   .item.done { color: var(--done); border-color: var(--line); background: var(--panel); }
   .item.deleted { color: var(--done); text-decoration: line-through; border-style: dotted; }
   .empty { color: var(--muted); font-size: 13px; font-style: italic; padding: 18px 0; }
-  .mrow { display: grid; grid-auto-flow: column; margin-top: 3px; }
-  .marker { border-left: 3px solid var(--c); padding: 1px 0 1px 5px; font-size: 12px; white-space: nowrap; color: var(--c); font-weight: 600; }
-  .bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .panel { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
-  .panel table { border-collapse: collapse; width: 100%; font-size: 13px; }
-  .panel td, .panel th { padding: 3px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-  .panel th { color: var(--muted); font-weight: 500; }
-  .panel .gtitle { font-weight: 600; margin: 8px 0 4px; color: var(--c); }
-  .panel .gtitle:first-of-type { margin-top: 0; }
-  .cons { display: flex; align-items: baseline; gap: 8px; padding: 3px 0; font-size: 13px; }
-  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); display: inline-block; flex: none; }
-  .cons.crashed .name { text-decoration: line-through; }
-  .cons .status { color: var(--muted); }
+  .layout > *, .server-grid > * { min-width: 0; }
+  .marker { border-left: 3px solid var(--c); padding: 1px 4px 1px 5px; font-size: 12px; white-space: nowrap; color: var(--c);
+            font-weight: 600; width: max-content; }
+  .marker.client { border-left-style: dashed; font-weight: 400; }
+
+  .gstate .gtitle { font-weight: 600; margin: 12px 0 4px; color: var(--c); font-size: 14px; }
+  .gstate .gtitle:first-child { margin-top: 0; }
+  .gstate table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  .gstate td, .gstate th { padding: 3px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .gstate th { color: var(--muted); font-weight: 500; }
+
+  .explain { margin: 14px 2px 0; }
+  .cards { display: flex; gap: 10px; flex-wrap: wrap; }
+  .card { border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 8px; padding: 6px 10px; font-size: 13px; min-width: 170px; }
+  .card.crashed .name { text-decoration: line-through; }
+  .card .status { color: var(--muted); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); display: inline-block; }
+
+  .steps { border: 1px solid var(--line); border-radius: 8px; padding: 6px; position: sticky; top: 12px;
+           max-height: calc(100vh - 24px); overflow: auto; }
+  .steps ol { margin: 0; padding: 0; list-style: none; counter-reset: s -1; }
+  .steps li { counter-increment: s; padding: 5px 8px; border-radius: 6px; cursor: pointer; font-size: 13px; display: flex; gap: 6px; }
+  .steps li::before { content: counter(s); color: var(--muted); min-width: 18px; text-align: right; }
+  .steps li:hover { background: var(--panel); }
+  .steps li.cur { background: var(--panel); outline: 2px solid var(--fg); }
+  .steps li.past { color: var(--muted); }
+
+  details.about { margin-top: 16px; font-size: 14px; }
+  details.about summary { cursor: pointer; color: var(--muted); }
+
+  .keypage { max-width: 860px; }
+  .keypage h2 { font-size: 17px; margin: 18px 0 6px; }
+  .keypage h2:first-child { margin-top: 0; }
+  .legend { display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; align-items: center; font-size: 14px; }
+  .legend .item { width: 48px; height: 48px; font-size: 12px; }
+
   .changed { outline: 3px solid var(--hl); outline-offset: 2px; border-radius: 6px; animation: flash .6s ease-out; }
-  @media (max-width: 860px) {
-    .stage, .bottom { grid-template-columns: 1fr; }
-    .steps { max-height: 260px; }
-  }
   @keyframes flash { 0% { outline-offset: 8px; outline-color: transparent; } 100% { outline-offset: 2px; } }
+
+  @media (max-width: 900px) {
+    .layout, .server-grid { grid-template-columns: minmax(0, 1fr); }
+    .steps { position: static; max-height: 280px; }
+  }
 </style>
 </head>
 <body>
 
-<h1>Consumer groups, step by step</h1>
-<div class="intro">
-  <p>A <b>group</b> is an entity on the server, with a name, whose members read through it. It does two jobs:</p>
-  <ol>
-    <li><b>Record progress</b>: how far its members have read, so that a reader can resume after a crash.</li>
-    <li><b>Divide work</b>: let each member <i>claim</i> items that the other members then don't get.</li>
-  </ol>
-  <p>The first tab is a classic consumer group: Kafka, with two members. The others are a queue (SQS), a Kafka group with
-     one member, and a Redis consumer group. Step through each with <b>←</b> and <b>→</b>, or click a step.</p>
-</div>
-
-<div class="legend">
-  <span class="l"><span class="item">0</span> not yet read</span>
-  <span class="l"><span class="item inflight" style="--c:#2563eb">1<small>c1</small></span> claimed by c1, not yet completed</span>
-  <span class="l"><span class="item lost" style="--c:#ea580c">2<small>c2 ✗</small></span> claimed by a member that crashed</span>
-  <span class="l"><span class="item done">3<small>✓</small></span> completed: committed or acknowledged</span>
-  <span class="l"><span class="marker" style="--c:#16a34a">▲ marker</span> a position, drawn at the boundary before an item</span>
-  <span class="l"><span class="item changed" style="animation:none">4</span> changed by this step</span>
-</div>
-
-<div class="tabs" id="tabs"></div>
-<div id="scenario"></div>
+<header>
+  <h1>Consumer groups</h1>
+  <div class="tabs" id="tabs"></div>
+</header>
+<div id="main"></div>
 
 <script>
 const COLORS = {
   c1: '#2563eb', c2: '#ea580c', c3: '#9333ea', A: '#2563eb', B: '#ea580c',
-  producer: '#059669', broker: '#64748b', time: '#64748b', admin: '#64748b',
+  producer: '#059669', coordinator: '#64748b', time: '#64748b', admin: '#64748b',
   billing: '#16a34a', workers: '#16a34a', analytics: '#9333ea', audit: '#9333ea', queue: '#16a34a',
 };
 const JOB_LABEL = {
-  progress: 'job 1: record progress', claim: 'job 2: divide work (claim)',
+  progress: 'job 1: record progress', claim: 'job 2: divide work',
   write: 'write', read: 'read', failure: 'failure',
 };
 
@@ -131,17 +135,25 @@ const item = (s, n, id) => store(s, n).items.find(i => i.id === id);
 const grp = (s, id) => s.groups.find(g => g.id === id);
 function add(s, n, ids) { for (const id of ids) store(s, n).items.push({ id, status: 'new' }); }
 function setItems(s, n, ids, patch) {
-  for (const id of ids) { const it = item(s, n, id); for (const k of Object.keys(it)) if (k !== 'id') delete it[k]; Object.assign(it, patch); }
+  for (const id of ids) {
+    const it = item(s, n, id);
+    for (const k of Object.keys(it)) if (k !== 'id') delete it[k];
+    Object.assign(it, patch);
+  }
 }
-function mark(s, n, key, label, pos, color) {
+// A marker is a position at the boundary before item `pos`. `client` marks one that only a client holds.
+function mark(s, n, key, label, pos, color, client = false) {
   const st = store(s, n);
   const i = st.markers.findIndex(m => m.key === key);
   if (pos === null) { if (i >= 0) st.markers.splice(i, 1); return; }
-  const m = { key, label, pos, color };
+  const m = { key, label, pos, color, client };
   if (i >= 0) st.markers[i] = m; else st.markers.push(m);
 }
-function row(g, k, v) { const r = g.rows.find(r => r[0] === k); if (r) r[1] = v; else g.rows.push([k, v]); }
+function rows(g, pairs) {
+  for (const [k, v] of pairs) { const r = g.rows.find(r => r[0] === k); if (r) r[1] = v; else g.rows.push([k, v]); }
+}
 function cons(s, name, patch) { Object.assign(s.consumers.find(c => c.name === name), patch); }
+function owner(s, n, who) { store(s, n).owner = who; }
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => String(a + i));
 
 function scenario(def) {
@@ -158,294 +170,317 @@ function scenario(def) {
 // ---- the scenarios -----------------------------------------------------------
 
 const KAFKA2 = scenario({
-  tab: '1. Classic consumer group',
-  title: 'A classic consumer group: Kafka, two members',
-  intro: `Topic <code>orders</code> has two partitions, each a log. Group <code>billing</code> has two members.
-          A claim covers a whole partition. Progress is a committed offset per partition: the offset of the next record to read.
-          Item colours show <code>billing</code>'s view.`,
-  start: 'The topic is empty, and nobody has joined the group.',
+  tab: 'Kafka group',
+  server: 'Kafka broker',
+  about: `Topic <code>orders</code> has two partitions, each a log. Group <code>billing</code> has two members, c1 and c2,
+          and group <code>analytics</code> has one, c3. A claim covers a whole partition. Progress is a committed offset per
+          partition: the offset of the next record to read. The group coordinator, on the broker, stores both groups' state in
+          the internal topic <code>__consumer_offsets</code>. Both groups use <code>auto.offset.reset = earliest</code>.
+          This is Kafka's classic group protocol, in which one member, the leader, computes the assignment. In the newer protocol
+          (Kafka 4.0), the coordinator computes it. Item colours show group <code>billing</code>'s view.`,
+  start: 'The topic is empty. c1 and c2 have called <code>subscribe(orders)</code>, which only records the topic in the client: nothing has been sent to the broker.',
   initial: {
     stores: [
       { name: 'partition p0', kind: 'log', owner: null, items: [], markers: [] },
       { name: 'partition p1', kind: 'log', owner: null, items: [], markers: [] },
     ],
     groups: [
-      { id: 'billing', title: 'Group billing (stored on the broker)', rows: [
-        ['Members', 'none'], ['Assignment', '—'], ['Committed offset p0', 'none'], ['Committed offset p1', 'none']] },
+      { id: 'billing', title: 'group billing', rows: [
+        ['Members', 'none'], ['Leader', '—'], ['Generation', '0'], ['Assignment', '—'],
+        ['Committed p0', 'none'], ['Committed p1', 'none']] },
     ],
     consumers: [
-      { name: 'c1', status: 'not started', note: '' },
-      { name: 'c2', status: 'not started', note: '' },
-      { name: 'c3', status: 'not started', note: 'in a different group, analytics' },
+      { name: 'c1', status: 'not joined', note: 'group billing' },
+      { name: 'c2', status: 'not joined', note: 'group billing' },
+      { name: 'c3', status: 'not joined', note: 'group analytics' },
     ],
   },
   steps: [
-    { actor: 'producer', msg: 'send() ×6', jobs: ['write'],
-      explain: `The broker appends each record to a partition's log, chosen by its key, and returns (partition, offset).
-                The records stay until retention trims them, whoever reads them.`,
+    { actor: 'c1', msg: 'poll()  (its first)', jobs: ['claim'],
+      explain: `c1's first <code>poll()</code> joins <code>billing</code>. As the only member, c1 is the leader and assigns itself
+                both partitions. The coordinator stores the membership and the assignment. The topic is empty, so no records come back.`,
+      do: s => { rows(grp(s, 'billing'), [['Members', 'c1'], ['Leader', 'c1'], ['Generation', '1'], ['Assignment', 'p0 → c1, p1 → c1']]);
+                 owner(s, 'partition p0', 'c1'); owner(s, 'partition p1', 'c1');
+                 cons(s, 'c1', { status: 'member', note: 'owns p0, p1' }); } },
+    { actor: 'c2', msg: 'poll()  (its first)', jobs: ['claim'],
+      explain: `c2 joins, which starts a rebalance. c1 rejoins during its next <code>poll()</code>, and as leader assigns p0 to
+                itself and p1 to c2. The coordinator stores the new assignment. Dividing partitions among members is the group's second job.`,
+      do: s => { rows(grp(s, 'billing'), [['Members', 'c1, c2'], ['Generation', '2'], ['Assignment', 'p0 → c1, p1 → c2']]);
+                 owner(s, 'partition p1', 'c2');
+                 cons(s, 'c1', { note: 'owns p0' }); cons(s, 'c2', { status: 'member', note: 'owns p1' }); } },
+    { actor: 'producer', msg: 'send()  ×6', jobs: ['write'],
+      explain: `The broker appends each record to a partition chosen by its key, and returns (partition, offset).
+                Records stay until retention removes them, whoever has read them.`,
       do: s => { add(s, 'partition p0', range(0, 2)); add(s, 'partition p1', range(0, 2)); } },
-    { actor: 'c1', msg: 'subscribe(orders), group.id = billing', jobs: ['claim'],
-      explain: `c1 is the group's only member, so the broker assigns it both partitions.`,
-      do: s => { const g = grp(s, 'billing'); row(g, 'Members', 'c1'); row(g, 'Assignment', 'p0 → c1, p1 → c1');
-                 store(s, 'partition p0').owner = 'c1'; store(s, 'partition p1').owner = 'c1';
-                 cons(s, 'c1', { status: 'alive', note: 'owns p0, p1' }); } },
-    { actor: 'c2', msg: 'subscribe(orders), group.id = billing', jobs: ['claim'],
-      explain: `A second member joins, so the broker rebalances: each member now owns one partition, and only it reads that partition.
-                This is the group's second job, dividing work.`,
-      do: s => { const g = grp(s, 'billing'); row(g, 'Members', 'c1, c2'); row(g, 'Assignment', 'p0 → c1, p1 → c2');
-                 store(s, 'partition p1').owner = 'c2';
-                 cons(s, 'c1', { note: 'owns p0' }); cons(s, 'c2', { status: 'alive', note: 'owns p1' }); } },
     { actor: 'c1', msg: 'poll() → p0 offsets 0–2', jobs: ['read'],
-      explain: `<code>billing</code> has no committed offset for p0, so c1 starts at the beginning (<code>auto.offset.reset = earliest</code>).
-                c1 keeps its position, 3, in its own memory, and sends it with each fetch. The broker has recorded nothing yet.`,
+      explain: `<code>billing</code> has no committed offset for p0, so c1 starts at the beginning, and gets every record that is there.
+                c1 keeps its position, 3, in its own memory. The broker records nothing.`,
       do: s => { setItems(s, 'partition p0', range(0, 2), { status: 'inflight', by: 'c1' });
-                 mark(s, 'partition p0', 'pos-c1', 'c1 position = 3 (in c1’s memory)', 3, COLORS.c1); } },
-    { actor: 'c2', msg: 'poll() → p1 offsets 0–1', jobs: ['read'],
-      explain: `The same for c2 on p1. It got two records this time.`,
-      do: s => { setItems(s, 'partition p1', range(0, 1), { status: 'inflight', by: 'c2' });
-                 mark(s, 'partition p1', 'pos-c2', 'c2 position = 2 (in c2’s memory)', 2, COLORS.c2); } },
-    { actor: 'c1', msg: 'commitSync() p0 = 3', jobs: ['progress'],
-      explain: `c1 has processed records 0–2, and commits the offset of the next record it will read.
-                The broker stores it under <code>billing</code>. This is the group's first job, recording progress.`,
-      do: s => { row(grp(s, 'billing'), 'Committed offset p0', '3');
-                 mark(s, 'partition p0', 'com-billing', 'billing committed = 3 (on the broker)', 3, COLORS.billing);
-                 setItems(s, 'partition p0', range(0, 2), { status: 'done' }); } },
-    { actor: 'c2', msg: 'commitSync() p1 = 2', jobs: ['progress'],
+                 mark(s, 'partition p0', 'pos-c1', 'c1 position 3', 3, COLORS.c1, true); } },
+    { actor: 'c2', msg: 'poll() → p1 offsets 0–2', jobs: ['read'],
       explain: `The same for c2 on p1.`,
-      do: s => { row(grp(s, 'billing'), 'Committed offset p1', '2');
-                 mark(s, 'partition p1', 'com-billing', 'billing committed = 2 (on the broker)', 2, COLORS.billing);
-                 setItems(s, 'partition p1', range(0, 1), { status: 'done' }); } },
-    { actor: 'c3', msg: 'group.id = analytics: poll() p0, then commitSync() p0 = 3', jobs: ['read', 'progress'],
-      explain: `c3 is in a different group, <code>analytics</code>. It reads p0 from offset 0, though <code>billing</code> has committed those
-                records: nothing was consumed for anyone else. It hasn't read p1 yet. Each group keeps its own committed offsets.`,
-      do: s => { s.groups.push({ id: 'analytics', title: 'Group analytics (stored on the broker)', rows: [
-                   ['Members', 'c3'], ['Assignment', 'p0 → c3, p1 → c3'], ['Committed offset p0', '3'], ['Committed offset p1', 'none']] });
-                 mark(s, 'partition p0', 'com-analytics', 'analytics committed = 3', 3, COLORS.analytics);
-                 cons(s, 'c3', { status: 'alive', note: 'in group analytics; owns p0, p1 there' }); } },
+      do: s => { setItems(s, 'partition p1', range(0, 2), { status: 'inflight', by: 'c2' });
+                 mark(s, 'partition p1', 'pos-c2', 'c2 position 3', 3, COLORS.c2, true); } },
+    { actor: 'c1', msg: 'commitSync() → p0 = 3', jobs: ['progress'],
+      explain: `c1 has processed records 0–2, and commits the offset of the next record it will read. The coordinator stores it.
+                Recording progress is the group's first job.`,
+      do: s => { rows(grp(s, 'billing'), [['Committed p0', '3']]);
+                 mark(s, 'partition p0', 'com-billing', 'billing committed 3', 3, COLORS.billing);
+                 setItems(s, 'partition p0', range(0, 2), { status: 'done' }); } },
+    { actor: 'c2', msg: 'commitSync() → p1 = 3', jobs: ['progress'],
+      explain: `The same for c2 on p1.`,
+      do: s => { rows(grp(s, 'billing'), [['Committed p1', '3']]);
+                 mark(s, 'partition p1', 'com-billing', 'billing committed 3', 3, COLORS.billing);
+                 setItems(s, 'partition p1', range(0, 2), { status: 'done' }); } },
+    { actor: 'c3', msg: 'poll()  (its first) → all 6 records', jobs: ['claim', 'read'],
+      explain: `c3 joins a different group, <code>analytics</code>, as its only member, so there it owns both partitions.
+                <code>analytics</code> has no committed offsets, so c3 gets all six records, though <code>billing</code> has
+                committed them: reading a record doesn't consume it for any other group.`,
+      do: s => { s.groups.push({ id: 'analytics', title: 'group analytics', rows: [
+                   ['Members', 'c3'], ['Leader', 'c3'], ['Generation', '1'], ['Assignment', 'p0 → c3, p1 → c3'],
+                   ['Committed p0', 'none'], ['Committed p1', 'none']] });
+                 cons(s, 'c3', { status: 'member', note: 'owns p0, p1 in analytics' }); } },
+    { actor: 'c3', msg: 'commitSync() → p0 = 3, p1 = 3', jobs: ['progress'],
+      explain: `Each group has its own committed offsets.`,
+      do: s => { rows(grp(s, 'analytics'), [['Committed p0', '3'], ['Committed p1', '3']]);
+                 mark(s, 'partition p0', 'com-analytics', 'analytics committed 3', 3, COLORS.analytics);
+                 mark(s, 'partition p1', 'com-analytics', 'analytics committed 3', 3, COLORS.analytics); } },
     { actor: 'producer', msg: 'send() → p1 offset 3', jobs: ['write'],
       explain: `Another record goes to p1.`,
       do: s => { add(s, 'partition p1', ['3']); } },
-    { actor: 'c2', msg: 'poll() → p1 offsets 2–3', jobs: ['read'],
-      explain: `c2 fetches from its position, 2, and moves it to 4. It processes the records, but doesn't commit yet.`,
-      do: s => { setItems(s, 'partition p1', range(2, 3), { status: 'inflight', by: 'c2' });
-                 mark(s, 'partition p1', 'pos-c2', 'c2 position = 4 (in c2’s memory)', 4, COLORS.c2); } },
+    { actor: 'c2', msg: 'poll() → p1 offset 3', jobs: ['read'],
+      explain: `c2 fetches from its position, 3, and moves it to 4. It processes the record, but doesn't commit yet.`,
+      do: s => { setItems(s, 'partition p1', ['3'], { status: 'inflight', by: 'c2' });
+                 mark(s, 'partition p1', 'pos-c2', 'c2 position 4', 4, COLORS.c2, true); } },
     { actor: 'c2', msg: 'crashes', jobs: ['failure'],
-      explain: `c2 dies before committing. Its position was only in its memory, so it's gone. The broker still has
-                <code>billing</code>'s committed offset for p1: 2.`,
-      do: s => { setItems(s, 'partition p1', range(2, 3), { status: 'lost', by: 'c2' });
+      explain: `c2's position was only in its memory, so it is gone. <code>billing</code>'s committed offset for p1 is still 3.`,
+      do: s => { setItems(s, 'partition p1', ['3'], { status: 'lost', by: 'c2' });
                  mark(s, 'partition p1', 'pos-c2', null, null);
                  cons(s, 'c2', { status: 'crashed', note: '' }); } },
-    { actor: 'broker', msg: 'session timeout → rebalance', jobs: ['claim'],
-      explain: `The broker stops hearing from c2, removes it from the group, and gives p1 to c1.`,
-      do: s => { const g = grp(s, 'billing'); row(g, 'Members', 'c1'); row(g, 'Assignment', 'p0 → c1, p1 → c1');
-                 store(s, 'partition p1').owner = 'c1'; cons(s, 'c1', { note: 'owns p0, p1' }); } },
-    { actor: 'c1', msg: 'poll() → p1 offsets 2–3', jobs: ['read'],
-      explain: `c1 starts p1 at <code>billing</code>'s committed offset, 2. So records 2 and 3 are delivered a second time:
-                progress after the last commit is lost, and the work is redone.`,
-      do: s => { setItems(s, 'partition p1', range(2, 3), { status: 'inflight', by: 'c1', n: 2 });
-                 mark(s, 'partition p1', 'pos-c1', 'c1 position = 4 (in c1’s memory)', 4, COLORS.c1); } },
-    { actor: 'c1', msg: 'commitSync() p1 = 4', jobs: ['progress'],
-      explain: `c1 commits, and <code>billing</code> has now read everything.`,
-      do: s => { row(grp(s, 'billing'), 'Committed offset p1', '4');
-                 mark(s, 'partition p1', 'com-billing', 'billing committed = 4 (on the broker)', 4, COLORS.billing);
-                 setItems(s, 'partition p1', range(2, 3), { status: 'done' }); } },
+    { actor: 'coordinator', msg: 'c2’s session times out', jobs: ['claim'],
+      explain: `The coordinator has stopped receiving c2's heartbeats. It removes c2 from the group and starts a rebalance.`,
+      do: s => { rows(grp(s, 'billing'), [['Members', 'c1'], ['Assignment', 'p0 → c1, p1 → none (rebalancing)']]);
+                 owner(s, 'partition p1', null); } },
+    { actor: 'c1', msg: 'poll() → p1 offset 3', jobs: ['claim', 'read'],
+      explain: `c1 rejoins during this <code>poll()</code> and, as leader, takes p1. It starts p1 at <code>billing</code>'s committed
+                offset, 3, so record 3 is delivered a second time: work after the last commit is done again.`,
+      do: s => { rows(grp(s, 'billing'), [['Generation', '3'], ['Assignment', 'p0 → c1, p1 → c1']]);
+                 owner(s, 'partition p1', 'c1');
+                 setItems(s, 'partition p1', ['3'], { status: 'inflight', by: 'c1', n: 2 });
+                 mark(s, 'partition p1', 'pos-c1', 'c1 position 4', 4, COLORS.c1, true);
+                 cons(s, 'c1', { note: 'owns p0, p1' }); } },
+    { actor: 'c1', msg: 'commitSync() → p1 = 4', jobs: ['progress'],
+      explain: `<code>billing</code> has now processed every record.`,
+      do: s => { rows(grp(s, 'billing'), [['Committed p1', '4']]);
+                 mark(s, 'partition p1', 'com-billing', 'billing committed 4', 4, COLORS.billing);
+                 setItems(s, 'partition p1', ['3'], { status: 'done' }); } },
   ],
 });
 
 const SQS = scenario({
-  tab: '2. A queue',
-  title: 'A queue: SQS',
-  intro: `The queue itself is the group: every consumer that receives from it is a member. A claim covers one message: SQS
-          hides it from the others for the visibility timeout. Progress is recorded per message, by deleting it. There is no offset anywhere.`,
+  tab: 'SQS queue',
+  server: 'SQS',
+  about: `The queue itself is the group: every consumer that receives from it is a member. A claim covers one message: SQS hides
+          it from the other consumers for the visibility timeout, 30 s here. Progress is recorded per message, by deleting it.
+          There is no offset anywhere.`,
   start: 'The queue is empty.',
   initial: {
     stores: [{ name: 'queue orders', kind: 'queue', owner: null, items: [], markers: [] }],
-    groups: [{ id: 'queue', title: 'The queue itself (the group)', rows: [
-      ['Time', '0 s'], ['Members', 'anyone who calls ReceiveMessage'], ['Progress', 'per message: deleted or not'], ['Claims', 'none']] }],
+    groups: [{ id: 'queue', title: 'the queue (the group)', rows: [['Time', '0 s'], ['Claims', 'none']] }],
     consumers: [
-      { name: 'A', status: 'alive', note: '' },
-      { name: 'B', status: 'alive', note: '' },
+      { name: 'A', status: 'running', note: '' },
+      { name: 'B', status: 'running', note: '' },
     ],
   },
   steps: [
-    { actor: 'producer', msg: 'SendMessage ×3', jobs: ['write'],
+    { actor: 'producer', msg: 'SendMessage  ×3', jobs: ['write'],
       explain: `SQS stores each message and returns a message ID. A write returns no position.`,
       do: s => { add(s, 'queue orders', ['m1', 'm2', 'm3']); } },
-    { actor: 'A', msg: 'ReceiveMessage(WaitTimeSeconds = 20)', jobs: ['claim'],
-      explain: `SQS gives A a message and hides it from every other consumer for the visibility timeout, 30 s. That is A's claim.
+    { actor: 'A', msg: 'ReceiveMessage → m1', jobs: ['claim'],
+      explain: `SQS gives A a message and hides it from every other consumer for the visibility timeout. That is A's claim.
                 A also gets a receipt handle for this delivery.`,
       do: s => { setItems(s, 'queue orders', ['m1'], { status: 'inflight', by: 'A', n: 1, until: 30 });
-                 row(grp(s, 'queue'), 'Claims', 'm1 → A until 30 s'); cons(s, 'A', { note: 'processing m1' }); } },
-    { actor: 'B', msg: 'ReceiveMessage', jobs: ['claim'],
+                 rows(grp(s, 'queue'), [['Claims', 'm1 → A until 30 s']]); cons(s, 'A', { note: 'processing m1' }); } },
+    { actor: 'B', msg: 'ReceiveMessage → m2', jobs: ['claim'],
       explain: `B asks at t = 2 s. It doesn't get m1, which A has claimed; it gets m2.`,
-      do: s => { const g = grp(s, 'queue'); row(g, 'Time', '2 s');
-                 setItems(s, 'queue orders', ['m2'], { status: 'inflight', by: 'B', n: 1, until: 32 });
-                 row(g, 'Claims', 'm1 → A until 30 s; m2 → B until 32 s'); cons(s, 'B', { note: 'processing m2' }); } },
-    { actor: 'A', msg: 'DeleteMessage(receipt handle for m1)', jobs: ['progress'],
-      explain: `A has finished m1 and deletes it. Deletion is the only record of progress, and it is for every consumer: m1 is gone.`,
+      do: s => { setItems(s, 'queue orders', ['m2'], { status: 'inflight', by: 'B', n: 1, until: 32 });
+                 rows(grp(s, 'queue'), [['Time', '2 s'], ['Claims', 'm1 → A until 30 s; m2 → B until 32 s']]);
+                 cons(s, 'B', { note: 'processing m2' }); } },
+    { actor: 'A', msg: 'DeleteMessage(m1)', jobs: ['progress'],
+      explain: `A has finished m1, and deletes it with its receipt handle. Deletion is the only record of progress, and it holds for
+                every consumer: m1 is gone.`,
       do: s => { setItems(s, 'queue orders', ['m1'], { status: 'deleted' });
-                 row(grp(s, 'queue'), 'Claims', 'm2 → B until 32 s'); cons(s, 'A', { note: '' }); } },
+                 rows(grp(s, 'queue'), [['Claims', 'm2 → B until 32 s']]); cons(s, 'A', { note: '' }); } },
     { actor: 'B', msg: 'crashes', jobs: ['failure'],
-      explain: `B dies before deleting m2. SQS doesn't know; it just waits for B's claim to expire.`,
+      explain: `B dies before deleting m2. SQS doesn't know; it waits for B's claim to expire.`,
       do: s => { setItems(s, 'queue orders', ['m2'], { status: 'lost', by: 'B', n: 1 }); cons(s, 'B', { status: 'crashed', note: '' }); } },
-    { actor: 'time', msg: 't = 32 s: m2’s visibility timeout ends', jobs: ['claim'],
-      explain: `B's claim expires, and m2 becomes visible again, as if it had never been received. Its receive count stays 1.`,
-      do: s => { const g = grp(s, 'queue'); row(g, 'Time', '32 s'); row(g, 'Claims', 'none');
+    { actor: 'time', msg: 't = 32 s', jobs: ['claim'],
+      explain: `B's claim expires, and m2 becomes visible again. Its receive count stays 1.`,
+      do: s => { rows(grp(s, 'queue'), [['Time', '32 s'], ['Claims', 'none']]);
                  setItems(s, 'queue orders', ['m2'], { status: 'new', n: 1 }); } },
-    { actor: 'A', msg: 'ReceiveMessage', jobs: ['claim'],
-      explain: `A gets m2, and its receive count is now 2. With a dead-letter queue configured, SQS moves a message aside after too many receives.`,
+    { actor: 'A', msg: 'ReceiveMessage → m2', jobs: ['claim'],
+      explain: `A gets m2, whose receive count is now 2. With a dead-letter queue configured, SQS moves a message aside after too
+                many receives.`,
       do: s => { setItems(s, 'queue orders', ['m2'], { status: 'inflight', by: 'A', n: 2, until: 62 });
-                 row(grp(s, 'queue'), 'Claims', 'm2 → A until 62 s'); cons(s, 'A', { note: 'processing m2' }); } },
-    { actor: 'A', msg: 'DeleteMessage(receipt handle for m2)', jobs: ['progress'],
-      explain: `m2 is done and gone. m3 waits for any consumer. A second application that wanted these messages would need
-                a queue of its own, with each message copied into it, for example by SNS.`,
+                 rows(grp(s, 'queue'), [['Claims', 'm2 → A until 62 s']]); cons(s, 'A', { note: 'processing m2' }); } },
+    { actor: 'A', msg: 'DeleteMessage(m2)', jobs: ['progress'],
+      explain: `m2 is done and gone. m3 waits for any consumer. A second application that wanted these messages would need a queue
+                of its own, with each message copied into it, for example by SNS.`,
       do: s => { setItems(s, 'queue orders', ['m2'], { status: 'deleted' });
-                 row(grp(s, 'queue'), 'Claims', 'none'); cons(s, 'A', { note: '' }); } },
+                 rows(grp(s, 'queue'), [['Claims', 'none']]); cons(s, 'A', { note: '' }); } },
   ],
 });
 
 const KAFKA1 = scenario({
-  tab: '3. Consumer group of size 1',
-  title: 'A consumer group of size 1: Kafka, one member',
-  intro: `One partition, and group <code>billing</code> with one member. The group only records progress, as a committed offset.
-          There is no work to divide.`,
-  start: 'The partition is empty.',
+  tab: 'Kafka group of 1',
+  server: 'Kafka broker',
+  about: `One partition, and group <code>billing</code> with one member, c1. The group only records progress, as a committed offset:
+          with one member there is no work to divide. <code>billing</code> uses <code>auto.offset.reset = earliest</code>.`,
+  start: 'The partition is empty. c1 has called <code>subscribe(orders)</code>, which sends nothing to the broker.',
   initial: {
     stores: [{ name: 'partition p0', kind: 'log', owner: null, items: [], markers: [] }],
-    groups: [{ id: 'billing', title: 'Group billing (stored on the broker)', rows: [
-      ['Members', 'none'], ['Assignment', '—'], ['Committed offset p0', 'none']] }],
+    groups: [{ id: 'billing', title: 'group billing', rows: [
+      ['Members', 'none'], ['Leader', '—'], ['Generation', '0'], ['Assignment', '—'], ['Committed p0', 'none']] }],
     consumers: [
-      { name: 'c1', status: 'not started', note: '' },
-      { name: 'c3', status: 'not started', note: 'in a different group, analytics' },
+      { name: 'c1', status: 'not joined', note: 'group billing' },
+      { name: 'c3', status: 'not joined', note: 'group analytics' },
     ],
   },
   steps: [
-    { actor: 'producer', msg: 'send() ×4', jobs: ['write'],
+    { actor: 'producer', msg: 'send()  ×2', jobs: ['write'],
       explain: `The broker appends the records and returns each one's offset.`,
-      do: s => { add(s, 'partition p0', range(0, 3)); } },
-    { actor: 'c1', msg: 'subscribe(orders), group.id = billing', jobs: ['claim'],
-      explain: `c1 is the only member, so it owns the partition. With one member, the claim divides nothing.`,
-      do: s => { const g = grp(s, 'billing'); row(g, 'Members', 'c1'); row(g, 'Assignment', 'p0 → c1');
-                 store(s, 'partition p0').owner = 'c1'; cons(s, 'c1', { status: 'alive', note: 'owns p0' }); } },
-    { actor: 'c1', msg: 'poll() → offsets 0–1', jobs: ['read'],
-      explain: `No committed offset yet, so c1 starts at the beginning. Its position, 2, is in its own memory.`,
-      do: s => { setItems(s, 'partition p0', range(0, 1), { status: 'inflight', by: 'c1' });
-                 mark(s, 'partition p0', 'pos-c1', 'c1 position = 2 (in c1’s memory)', 2, COLORS.c1); } },
-    { actor: 'c1', msg: 'commitSync() = 2', jobs: ['progress'],
-      explain: `c1 commits the offset of the next record it will read. The broker stores it under <code>billing</code>. This is all the group is for here.`,
-      do: s => { row(grp(s, 'billing'), 'Committed offset p0', '2');
-                 mark(s, 'partition p0', 'com-billing', 'billing committed = 2 (on the broker)', 2, COLORS.billing);
+      do: s => { add(s, 'partition p0', range(0, 1)); } },
+    { actor: 'c1', msg: 'poll()  (its first) → offsets 0–1', jobs: ['claim', 'read'],
+      explain: `This <code>poll()</code> joins <code>billing</code>. c1 is the only member, so it owns p0, and the coordinator stores
+                that. With no committed offset, c1 starts at the beginning and gets both records. Its position, 2, is in its own memory.`,
+      do: s => { rows(grp(s, 'billing'), [['Members', 'c1'], ['Leader', 'c1'], ['Generation', '1'], ['Assignment', 'p0 → c1']]);
+                 owner(s, 'partition p0', 'c1');
+                 setItems(s, 'partition p0', range(0, 1), { status: 'inflight', by: 'c1' });
+                 mark(s, 'partition p0', 'pos-c1', 'c1 position 2', 2, COLORS.c1, true);
+                 cons(s, 'c1', { status: 'member', note: 'owns p0' }); } },
+    { actor: 'c1', msg: 'commitSync() → 2', jobs: ['progress'],
+      explain: `c1 commits the offset of the next record it will read, and the coordinator stores it. This is all the group is for here.`,
+      do: s => { rows(grp(s, 'billing'), [['Committed p0', '2']]);
+                 mark(s, 'partition p0', 'com-billing', 'billing committed 2', 2, COLORS.billing);
                  setItems(s, 'partition p0', range(0, 1), { status: 'done' }); } },
+    { actor: 'producer', msg: 'send()  ×2', jobs: ['write'],
+      explain: `Two more records.`,
+      do: s => { add(s, 'partition p0', range(2, 3)); } },
     { actor: 'c1', msg: 'poll() → offsets 2–3', jobs: ['read'],
       explain: `c1 reads on, moving its position to 4.`,
       do: s => { setItems(s, 'partition p0', range(2, 3), { status: 'inflight', by: 'c1' });
-                 mark(s, 'partition p0', 'pos-c1', 'c1 position = 4 (in c1’s memory)', 4, COLORS.c1); } },
+                 mark(s, 'partition p0', 'pos-c1', 'c1 position 4', 4, COLORS.c1, true); } },
     { actor: 'c1', msg: 'crashes', jobs: ['failure'],
       explain: `c1 dies after processing records 2 and 3, before committing. Its position is lost with its memory.`,
       do: s => { setItems(s, 'partition p0', range(2, 3), { status: 'lost', by: 'c1' });
                  mark(s, 'partition p0', 'pos-c1', null, null); cons(s, 'c1', { status: 'crashed', note: '' }); } },
-    { actor: 'c1', msg: 'restarts; subscribe(orders), group.id = billing', jobs: ['claim', 'progress'],
-      explain: `c1 rejoins <code>billing</code> and asks the broker for its committed offset: 2. That is where it resumes.
-                A consumer without a group would have to have saved its offset somewhere itself.`,
-      do: s => { cons(s, 'c1', { status: 'alive', note: 'owns p0' });
-                 mark(s, 'partition p0', 'pos-c1', 'c1 position = 2 (from the committed offset)', 2, COLORS.c1); } },
-    { actor: 'c1', msg: 'poll() → offsets 2–3', jobs: ['read'],
-      explain: `Records 2 and 3 are delivered a second time: everything after the last commit is redone.`,
-      do: s => { setItems(s, 'partition p0', range(2, 3), { status: 'inflight', by: 'c1', n: 2 });
-                 mark(s, 'partition p0', 'pos-c1', 'c1 position = 4 (in c1’s memory)', 4, COLORS.c1); } },
-    { actor: 'c1', msg: 'commitSync() = 4', jobs: ['progress'],
-      explain: `Now <code>billing</code> has read everything.`,
-      do: s => { row(grp(s, 'billing'), 'Committed offset p0', '4');
-                 mark(s, 'partition p0', 'com-billing', 'billing committed = 4 (on the broker)', 4, COLORS.billing);
+    { actor: 'coordinator', msg: 'c1’s session times out', jobs: ['claim'],
+      explain: `The coordinator removes the dead instance from the group. The committed offset stays.`,
+      do: s => { rows(grp(s, 'billing'), [['Members', 'none'], ['Leader', '—'], ['Generation', '2'], ['Assignment', '—']]);
+                 owner(s, 'partition p0', null); } },
+    { actor: 'c1', msg: 'restarts; poll()  (its first) → offsets 2–3', jobs: ['claim', 'read'],
+      explain: `The restarted c1 joins <code>billing</code> again and owns p0. It starts at the committed offset, 2, so records 2 and 3
+                are delivered a second time. A consumer without a group would have needed to save its offset itself.`,
+      do: s => { rows(grp(s, 'billing'), [['Members', 'c1'], ['Leader', 'c1'], ['Generation', '3'], ['Assignment', 'p0 → c1']]);
+                 owner(s, 'partition p0', 'c1');
+                 setItems(s, 'partition p0', range(2, 3), { status: 'inflight', by: 'c1', n: 2 });
+                 mark(s, 'partition p0', 'pos-c1', 'c1 position 4', 4, COLORS.c1, true);
+                 cons(s, 'c1', { status: 'member', note: 'owns p0' }); } },
+    { actor: 'c1', msg: 'commitSync() → 4', jobs: ['progress'],
+      explain: `<code>billing</code> has now processed every record.`,
+      do: s => { rows(grp(s, 'billing'), [['Committed p0', '4']]);
+                 mark(s, 'partition p0', 'com-billing', 'billing committed 4', 4, COLORS.billing);
                  setItems(s, 'partition p0', range(2, 3), { status: 'done' }); } },
-    { actor: 'c3', msg: 'group.id = analytics: poll() → 0–1, commitSync() = 2', jobs: ['read', 'progress'],
-      explain: `Another group reads the same log from the start, with its own committed offset. Nothing <code>billing</code> did affects it.
-                This is what a queue can't do: in SQS, a deleted message is gone for everyone.`,
-      do: s => { s.groups.push({ id: 'analytics', title: 'Group analytics (stored on the broker)', rows: [
-                   ['Members', 'c3'], ['Assignment', 'p0 → c3'], ['Committed offset p0', '2']] });
-                 mark(s, 'partition p0', 'com-analytics', 'analytics committed = 2', 2, COLORS.analytics);
-                 cons(s, 'c3', { status: 'alive', note: 'in group analytics; owns p0 there' }); } },
+    { actor: 'c3', msg: 'poll()  (its first) → offsets 0–3; commitSync() → 4', jobs: ['claim', 'read', 'progress'],
+      explain: `c3 joins another group, <code>analytics</code>, which has no committed offset, so it reads from the beginning.
+                Nothing <code>billing</code> did affects it. In SQS, by contrast, a deleted message is gone for everyone.`,
+      do: s => { s.groups.push({ id: 'analytics', title: 'group analytics', rows: [
+                   ['Members', 'c3'], ['Leader', 'c3'], ['Generation', '1'], ['Assignment', 'p0 → c3'], ['Committed p0', '4']] });
+                 mark(s, 'partition p0', 'com-analytics', 'analytics committed 4', 4, COLORS.analytics);
+                 cons(s, 'c3', { status: 'member', note: 'owns p0 in analytics' }); } },
   ],
 });
 
 const REDIS = scenario({
-  tab: '4. Redis consumer group',
-  title: 'A Redis consumer group',
-  intro: `A Redis stream is a log, like a Kafka partition, but its groups claim and acknowledge single entries, like SQS.
+  tab: 'Redis group',
+  server: 'Redis',
+  about: `A Redis stream is a log, like a Kafka partition, but its groups claim and acknowledge single entries, like SQS.
           A group records its progress in two parts: the last entry it delivered, and a pending entries list of the entries
-          delivered but not yet acknowledged, each with its owner. Item colours show group <code>workers</code>'s view.`,
+          delivered but not yet acknowledged, each with its owner. Real entry IDs look like <code>1734530000000-0</code>
+          (milliseconds, then a sequence number); here they are 1-0, 2-0, and so on. Item colours show group <code>workers</code>'s view.`,
   start: 'The stream s is empty, and has no groups.',
   initial: {
     stores: [{ name: 'stream s', kind: 'log', owner: null, items: [], markers: [] }],
-    groups: [{ id: 'workers', title: 'Group workers (stored in Redis)', rows: [['Last delivered', '— (no group yet)']], pel: null }],
+    groups: [{ id: 'workers', title: 'group workers', rows: [['Last delivered', '— (no group yet)']], pel: null }],
     consumers: [
-      { name: 'c1', status: 'alive', note: '' },
-      { name: 'c2', status: 'alive', note: '' },
+      { name: 'c1', status: 'running', note: '' },
+      { name: 'c2', status: 'running', note: '' },
     ],
   },
   steps: [
-    { actor: 'producer', msg: 'XADD s * field value   ×4', jobs: ['write'],
-      explain: `Redis appends each entry and returns its ID, which is its position. Real IDs look like
-                <code>1734530000000-0</code> (milliseconds, then a sequence number); here they are 1-0 to 4-0.`,
+    { actor: 'producer', msg: 'XADD s * field value  ×4', jobs: ['write'],
+      explain: `Redis appends each entry and returns its ID, which is its position.`,
       do: s => { add(s, 'stream s', ['1-0', '2-0', '3-0', '4-0']); } },
     { actor: 'admin', msg: 'XGROUP CREATE s workers 0', jobs: ['progress'],
-      explain: `The group is created, starting before the first entry (<code>0</code>; <code>$</code> would mean "only new entries").
-                Its pending entries list is empty.`,
-      do: s => { const g = grp(s, 'workers'); row(g, 'Last delivered', '0-0'); g.pel = [];
-                 mark(s, 'stream s', 'ld-workers', 'workers last delivered = 0-0', 0, COLORS.workers); } },
+      explain: `The group is created, starting before the first entry. (<code>$</code> instead of <code>0</code> would mean "only new
+                entries".) Its pending entries list is empty.`,
+      do: s => { const g = grp(s, 'workers'); rows(g, [['Last delivered', '0-0']]); g.pel = [];
+                 mark(s, 'stream s', 'ld-workers', 'workers last delivered 0-0', 0, COLORS.workers); } },
     { actor: 'c1', msg: 'XREADGROUP GROUP workers c1 COUNT 2 STREAMS s >', jobs: ['claim', 'progress'],
       explain: `<code>&gt;</code> asks for entries never yet delivered to the group. Redis returns 1-0 and 2-0, moves the group's
-                last-delivered ID to 2-0, and adds both to the pending entries list as owned by c1. That is c1's claim.`,
-      do: s => { const g = grp(s, 'workers'); row(g, 'Last delivered', '2-0');
+                last-delivered ID to 2-0, and adds both to the pending entries list, owned by c1. That is c1's claim.`,
+      do: s => { const g = grp(s, 'workers'); rows(g, [['Last delivered', '2-0']]);
                  g.pel.push({ id: '1-0', owner: 'c1', n: 1, idle: '0 s' }, { id: '2-0', owner: 'c1', n: 1, idle: '0 s' });
                  setItems(s, 'stream s', ['1-0', '2-0'], { status: 'inflight', by: 'c1', n: 1 });
-                 mark(s, 'stream s', 'ld-workers', 'workers last delivered = 2-0', 2, COLORS.workers);
+                 mark(s, 'stream s', 'ld-workers', 'workers last delivered 2-0', 2, COLORS.workers);
                  cons(s, 'c1', { note: 'processing 1-0, 2-0' }); } },
     { actor: 'c2', msg: 'XREADGROUP GROUP workers c2 COUNT 2 STREAMS s >', jobs: ['claim', 'progress'],
       explain: `c2 asks the same way, and gets the next entries, not c1's.`,
-      do: s => { const g = grp(s, 'workers'); row(g, 'Last delivered', '4-0');
+      do: s => { const g = grp(s, 'workers'); rows(g, [['Last delivered', '4-0']]);
                  g.pel.push({ id: '3-0', owner: 'c2', n: 1, idle: '0 s' }, { id: '4-0', owner: 'c2', n: 1, idle: '0 s' });
                  setItems(s, 'stream s', ['3-0', '4-0'], { status: 'inflight', by: 'c2', n: 1 });
-                 mark(s, 'stream s', 'ld-workers', 'workers last delivered = 4-0', 4, COLORS.workers);
+                 mark(s, 'stream s', 'ld-workers', 'workers last delivered 4-0', 4, COLORS.workers);
                  cons(s, 'c2', { note: 'processing 3-0, 4-0' }); } },
-    { actor: 'c1', msg: 'XACK s workers 1-0', jobs: ['progress'],
-      explain: `c1 has processed 1-0. It leaves the pending entries list, but stays in the stream: acknowledging records progress, it doesn't delete.`,
-      do: s => { const g = grp(s, 'workers'); g.pel = g.pel.filter(p => p.id !== '1-0');
-                 setItems(s, 'stream s', ['1-0'], { status: 'done' }); cons(s, 'c1', { note: 'processing 2-0' }); } },
+    { actor: 'c1', msg: 'XACK s workers 1-0 2-0', jobs: ['progress'],
+      explain: `c1 has processed its entries. They leave the pending entries list, but stay in the stream: acknowledging records
+                progress, it doesn't delete.`,
+      do: s => { const g = grp(s, 'workers'); g.pel = g.pel.filter(p => p.owner !== 'c1');
+                 setItems(s, 'stream s', ['1-0', '2-0'], { status: 'done' }); cons(s, 'c1', { note: '' }); } },
     { actor: 'c2', msg: 'crashes', jobs: ['failure'],
       explain: `c2 dies. Its entries stay in the pending entries list, owned by c2, and their idle time grows.`,
       do: s => { setItems(s, 'stream s', ['3-0', '4-0'], { status: 'lost', by: 'c2', n: 1 });
-                 for (const p of grp(s, 'workers').pel) if (p.owner === 'c2') p.idle = 'growing';
+                 for (const p of grp(s, 'workers').pel) p.idle = 'growing';
                  cons(s, 'c2', { status: 'crashed', note: '' }); } },
     { actor: 'c1', msg: '65 s later: XAUTOCLAIM s workers c1 60000 0', jobs: ['claim'],
-      explain: `c1 takes over every entry that has been pending for at least 60 s. 3-0 and 4-0 are now c1's, and their delivery count is 2.
-                (c1's own 2-0 is also idle, but already c1's.) <code>XPENDING</code> shows these counts, so a consumer can give up on an entry that keeps failing.`,
-      do: s => { for (const p of grp(s, 'workers').pel) {
-                   if (p.owner === 'c2') { p.owner = 'c1'; p.n = 2; p.idle = '0 s'; } else p.idle = '65 s'; }
+      explain: `c1 takes over every entry that has been pending for at least 60 s, whoever owns it. 3-0 and 4-0 are now c1's, and
+                their delivery count is 2. <code>XPENDING</code> shows these counts, so a consumer can give up on an entry that keeps failing.`,
+      do: s => { for (const p of grp(s, 'workers').pel) { p.owner = 'c1'; p.n = 2; p.idle = '0 s'; }
                  setItems(s, 'stream s', ['3-0', '4-0'], { status: 'inflight', by: 'c1', n: 2 });
-                 cons(s, 'c1', { note: 'processing 2-0, 3-0, 4-0' }); } },
-    { actor: 'c1', msg: 'XACK s workers 2-0 3-0 4-0', jobs: ['progress'],
+                 cons(s, 'c1', { note: 'processing 3-0, 4-0' }); } },
+    { actor: 'c1', msg: 'XACK s workers 3-0 4-0', jobs: ['progress'],
       explain: `Everything delivered so far is acknowledged, and the pending entries list is empty.`,
       do: s => { grp(s, 'workers').pel = [];
-                 setItems(s, 'stream s', ['2-0', '3-0', '4-0'], { status: 'done' }); cons(s, 'c1', { note: '' }); } },
-    { actor: 'producer', msg: 'XADD s * field value', jobs: ['write'],
-      explain: `A new entry, after the group's last-delivered ID.`,
-      do: s => { add(s, 'stream s', ['5-0']); } },
-    { actor: 'c1', msg: 'XREADGROUP GROUP workers c1 BLOCK 5000 STREAMS s >', jobs: ['claim', 'progress'],
-      explain: `c1 had been blocked waiting for new entries. It gets 5-0, which is added to the pending entries list.`,
-      do: s => { const g = grp(s, 'workers'); row(g, 'Last delivered', '5-0'); g.pel.push({ id: '5-0', owner: 'c1', n: 1, idle: '0 s' });
+                 setItems(s, 'stream s', ['3-0', '4-0'], { status: 'done' }); cons(s, 'c1', { note: '' }); } },
+    { actor: 'c1', msg: 'XREADGROUP GROUP workers c1 BLOCK 5000 STREAMS s >', jobs: ['read'],
+      explain: `Nothing new has been added since the group's last-delivered ID, so the command blocks, for up to 5 s.`,
+      do: s => { cons(s, 'c1', { note: 'blocked, waiting for new entries' }); } },
+    { actor: 'producer', msg: 'XADD s * field value', jobs: ['write', 'claim', 'progress'],
+      explain: `Redis appends 5-0, and answers c1's blocked read with it at once. 5-0 goes into the pending entries list, owned by c1.`,
+      do: s => { add(s, 'stream s', ['5-0']);
+                 const g = grp(s, 'workers'); rows(g, [['Last delivered', '5-0']]); g.pel.push({ id: '5-0', owner: 'c1', n: 1, idle: '0 s' });
                  setItems(s, 'stream s', ['5-0'], { status: 'inflight', by: 'c1', n: 1 });
-                 mark(s, 'stream s', 'ld-workers', 'workers last delivered = 5-0', 5, COLORS.workers);
+                 mark(s, 'stream s', 'ld-workers', 'workers last delivered 5-0', 5, COLORS.workers);
                  cons(s, 'c1', { note: 'processing 5-0' }); } },
     { actor: 'admin', msg: 'XGROUP CREATE s audit 0', jobs: ['progress'],
       explain: `A second group starts before the first entry, and will get every entry again, including those <code>workers</code>
                 has acknowledged. As in Kafka, and unlike SQS, each group has its own progress.`,
-      do: s => { s.groups.push({ id: 'audit', title: 'Group audit (stored in Redis)', rows: [['Last delivered', '0-0']], pel: [] });
-                 mark(s, 'stream s', 'ld-audit', 'audit last delivered = 0-0', 0, COLORS.audit); } },
+      do: s => { s.groups.push({ id: 'audit', title: 'group audit', rows: [['Last delivered', '0-0']], pel: [] });
+                 mark(s, 'stream s', 'ld-audit', 'audit last delivered 0-0', 0, COLORS.audit); } },
   ],
 });
 
 const SCENARIOS = [KAFKA2, SQS, KAFKA1, REDIS];
+const KEY_TAB = SCENARIOS.length;
 
 // ---- rendering ----------------------------------------------------------------
 
@@ -485,89 +520,123 @@ function itemHTML(st, it) {
 function storeHTML(st) {
   const n = st.items.length;
   const cols = `grid-template-columns: repeat(${n + 1}, 72px)`;
-  const owner = st.owner
+  const own = st.owner
     ? `<span class="owner" style="--c:${col(st.owner)}" data-key="${esc('owner:' + st.name)}">claimed by ${esc(st.owner)}</span>`
     : `<span data-key="${esc('owner:' + st.name)}"></span>`;
   const items = n
     ? `<div class="row" style="${cols}">${st.items.map(it => itemHTML(st, it)).join('')}<div class="cell"></div></div>`
     : `<div class="empty">empty</div>`;
   const markers = st.markers.map(m =>
-    `<div class="mrow" style="${cols}"><div class="marker" style="grid-column:${m.pos + 1};--c:${m.color}"
+    `<div class="mrow" style="${cols}"><div class="marker ${m.client ? 'client' : ''}" style="grid-column:${m.pos + 1};--c:${m.color}"
        data-key="${esc(`marker:${st.name}:${m.key}`)}">▲ ${esc(m.label)}</div></div>`).join('');
-  const kind = st.kind === 'log' ? 'log: items stay after they are read' : 'queue: items go away once completed';
-  return `<div class="store"><div class="head">${esc(st.name)} <span class="kind">${kind}</span> ${owner}</div>${items}${markers}</div>`;
+  return `<div class="store"><div class="head">${esc(st.name)} <span class="kind">${esc(st.kind)}</span> ${own}</div>${items}${markers}</div>`;
 }
 
 function groupHTML(g) {
-  const rows = g.rows.map(([k, v]) =>
+  const body = g.rows.map(([k, v]) =>
     `<tr><th>${esc(k)}</th><td data-key="${esc(`row:${g.id}:${k}`)}">${esc(v)}</td></tr>`).join('');
   let pel = '';
   if (g.pel) {
     pel = g.pel.length
-      ? `<table style="margin-top:6px"><tr><th>Pending entry</th><th>Owner</th><th>Deliveries</th><th>Idle</th></tr>${g.pel.map(p =>
+      ? `<table style="margin-top:6px"><tr><th>Pending</th><th>Owner</th><th>Deliveries</th><th>Idle</th></tr>${g.pel.map(p =>
           `<tr data-key="${esc(`pel:${g.id}:${p.id}`)}"><td><code>${esc(p.id)}</code></td><td><span class="dot" style="--c:${col(p.owner)}"></span> ${esc(p.owner)}</td><td>${p.n}</td><td>${esc(p.idle)}</td></tr>`).join('')}</table>`
-      : `<p class="empty" style="padding:4px 0">Pending entries list: empty</p>`;
+      : `<p class="empty" style="padding:4px 0">pending entries list: empty</p>`;
   }
-  return `<div class="gtitle" style="--c:${col(g.id)}" data-key="${esc('group:' + g.id)}">${esc(g.title)}</div><table>${rows}</table>${pel}`;
+  return `<div class="gtitle" style="--c:${col(g.id)}" data-key="${esc('group:' + g.id)}">${esc(g.title)}</div><table>${body}</table>${pel}`;
 }
 
-function consHTML(c) {
-  return `<div class="cons ${c.status === 'crashed' ? 'crashed' : ''}" data-key="${esc('cons:' + c.name)}">
-            <span class="dot" style="--c:${col(c.name)}"></span><span class="name actor">${esc(c.name)}</span>
-            <span class="status">${esc(c.status)}${c.note ? ' — ' + esc(c.note) : ''}</span></div>`;
+function cardHTML(c) {
+  return `<div class="card ${c.status === 'crashed' ? 'crashed' : ''}" style="--c:${col(c.name)}" data-key="${esc('cons:' + c.name)}">
+            <span class="name actor">${esc(c.name)}</span> <span class="status">${esc(c.status)}</span>
+            ${c.note ? `<div>${esc(c.note)}</div>` : ''}</div>`;
 }
+
+function chipsHTML(jobs) { return jobs.map(j => `<span class="chip ${j}">${JOB_LABEL[j]}</span>`).join(' '); }
+function actorHTML(a) { return a ? `<span class="actor" style="color:${col(a)}">${esc(a)}</span> ` : ''; }
+
+const KEY_HTML = `<div class="keypage">
+  <h2>What a group is</h2>
+  <p>A <b>group</b> is an entity on the server, with a name, whose members read through it. It does two jobs:</p>
+  <ol>
+    <li><b>Record progress</b>: how far its members have read, so that a reader can resume after a crash.</li>
+    <li><b>Divide work</b>: let each member <i>claim</i> items that the other members then don't get.</li>
+  </ol>
+  <p>The Kafka group is a classic consumer group with two members. The others are a queue (SQS), a Kafka group with one member,
+     and a Redis consumer group.</p>
+  <h2>How to read the diagrams</h2>
+  <div class="legend">
+    <span class="item">0</span><span>not yet read</span>
+    <span class="item inflight" style="--c:#2563eb">1<small>c1</small></span><span>claimed by c1, not yet completed. <small>×2</small> means delivered twice.</span>
+    <span class="item lost" style="--c:#ea580c">2<small>c2 ✗</small></span><span>claimed by a member that crashed</span>
+    <span class="item done">3<small>✓</small></span><span>completed: committed or acknowledged</span>
+    <span class="marker" style="--c:#16a34a">▲ committed</span><span>a position the server stores, drawn at the boundary before an item</span>
+    <span class="marker client" style="--c:#2563eb">▲ c1 position</span><span>a position only the client holds, in its memory</span>
+    <span class="item changed" style="animation:none">4</span><span>changed by the current step</span>
+  </div>
+  <p>${chipsHTML(['progress', 'claim'])} say which of the group's two jobs a step does.</p>
+  <p>The solid box is the server's state. The dashed box is the clients'. Step with <b>←</b> and <b>→</b>, or click a step in the list.
+     Each example's setup is under "About this example", below the diagram.</p>
+</div>`;
 
 let current = 0;
 const index = SCENARIOS.map(() => 0);
 
 function render() {
+  document.getElementById('tabs').innerHTML =
+    SCENARIOS.map((x, k) => `<button class="${k === current ? 'on' : ''}" data-tab="${k}">${esc(x.tab)}</button>`).join('') +
+    `<button class="key ${current === KEY_TAB ? 'on' : ''}" data-tab="${KEY_TAB}">Key</button>`;
+  for (const b of document.querySelectorAll('[data-tab]')) b.onclick = () => { current = +b.dataset.tab; render(); };
+  const main = document.getElementById('main');
+  if (current === KEY_TAB) { main.innerHTML = KEY_HTML; return; }
+
   const sc = SCENARIOS[current];
   const i = index[current];
   const step = sc.steps[i];
   const s = step.state;
-  document.getElementById('tabs').innerHTML = SCENARIOS.map((x, k) =>
-    `<button class="${k === current ? 'on' : ''}" data-tab="${k}">${esc(x.tab)}</button>`).join('');
   const list = sc.steps.map((st, k) =>
-    `<li data-step="${k}" class="${k === i ? 'cur' : k < i ? 'past' : ''}">
-       <span>${st.actor ? `<span class="actor" style="color:${col(st.actor)}">${esc(st.actor)}</span> ` : ''}<code>${esc(st.msg)}</code></span></li>`).join('');
-  const chips = step.jobs.map(j => `<span class="chip ${j}">${JOB_LABEL[j]}</span>`).join('');
-  document.getElementById('scenario').innerHTML = `
-    <h2>${esc(sc.title)}</h2><p class="intro">${sc.intro}</p>
-    <div class="stage">
-      <div class="steps"><ol>${list}</ol></div>
+    `<li data-step="${k}" class="${k === i ? 'cur' : k < i ? 'past' : ''}"><span>${actorHTML(st.actor)}<code>${esc(st.msg)}</code></span></li>`).join('');
+  main.innerHTML = `
+    <div class="layout">
       <div>
-        <div class="controls">
-          <button id="prev">← Prev</button><button id="next">Next →</button>
-          <span class="hint">step ${i} of ${sc.steps.length - 1}</span>
+        <div class="bar">
+          <button id="prev" title="Previous step (←)">←</button><button id="next" title="Next step (→)">→</button>
+          <span class="count">${i} / ${sc.steps.length - 1}</span>
+          ${actorHTML(step.actor)}<code>${esc(step.msg)}</code> ${chipsHTML(step.jobs)}
         </div>
-        <div class="msgbar">
-          <div class="msg">${step.actor ? `<span class="actor" style="color:${col(step.actor)}">${esc(step.actor)}</span> ` : ''}<code>${esc(step.msg)}</code>${chips}</div>
-          <div class="explain">${step.explain}</div>
-        </div>
-        ${s.stores.map(storeHTML).join('')}
-        <div class="bottom">
-          <div class="panel"><h3>Group state</h3>${s.groups.map(groupHTML).join('')}</div>
-          <div class="panel"><h3>Consumers</h3>${s.consumers.map(consHTML).join('')}</div>
-        </div>
+        <section class="box server"><span class="boxlabel">Server · ${esc(sc.server)}</span>
+          <div class="server-grid">
+            <div>${s.stores.map(storeHTML).join('')}</div>
+            <div class="gstate">${s.groups.map(groupHTML).join('')}</div>
+          </div>
+        </section>
+        <p class="explain">${step.explain}</p>
+        <section class="box clients"><span class="boxlabel">Clients</span>
+          <div class="cards">${s.consumers.map(cardHTML).join('')}</div>
+        </section>
+        <details class="about"><summary>About this example</summary><p>${sc.about}</p></details>
       </div>
+      <aside class="steps"><ol>${list}</ol></aside>
     </div>`;
   if (i > 0) {
     const prev = sigs(sc.steps[i - 1].state);
     const cur = sigs(s);
-    for (const el of document.querySelectorAll('#scenario [data-key]')) {
+    for (const el of main.querySelectorAll('[data-key]')) {
       const k = el.dataset.key;
       if (prev.get(k) !== cur.get(k)) el.classList.add('changed');
     }
   }
   document.getElementById('prev').onclick = () => go(-1);
   document.getElementById('next').onclick = () => go(1);
-  for (const li of document.querySelectorAll('[data-step]')) li.onclick = () => { index[current] = +li.dataset.step; render(); };
-  for (const b of document.querySelectorAll('[data-tab]')) b.onclick = () => { current = +b.dataset.tab; render(); };
-  const curLi = document.querySelector('.steps li.cur');
-  if (curLi) curLi.scrollIntoView({ block: 'nearest' });
+  for (const li of main.querySelectorAll('[data-step]')) li.onclick = () => { index[current] = +li.dataset.step; render(); };
+  // Scroll the step list, not the page, so that the current step is visible.
+  const aside = main.querySelector('.steps');
+  const curLi = aside.querySelector('li.cur');
+  const r = curLi.getBoundingClientRect(), a = aside.getBoundingClientRect();
+  if (r.top < a.top || r.bottom > a.bottom) aside.scrollTop += r.top - a.top - a.height / 2 + r.height / 2;
 }
 
 function go(d) {
+  if (current === KEY_TAB) return;
   const n = SCENARIOS[current].steps.length;
   index[current] = Math.max(0, Math.min(n - 1, index[current] + d));
   render();
